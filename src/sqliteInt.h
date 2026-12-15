@@ -1305,11 +1305,14 @@ struct BusyHandler {
 ** The following value as a destructor means to use sqlite3DbFree().
 ** The sqlite3DbFree() routine requires two parameters instead of the
 ** one parameter that destructors normally want.  So we have to introduce
-** this magic value that the code knows to handle differently.  Any
-** pointer will work here as long as it is distinct from SQLITE_STATIC
-** and SQLITE_TRANSIENT.
+** this magic value that the code knows to handle differently.  The
+** value must be distinct from SQLITE_STATIC and SQLITE_TRANSIENT and
+** must never be invoked.  It is deliberately not the address of a
+** function:  optimizing compilers fold comparisons against it into
+** references to just before that function, which post-link optimizers
+** cannot distinguish from code.
 */
-#define SQLITE_DYNAMIC   ((sqlite3_destructor_type)sqlite3RowSetClear)
+#define SQLITE_DYNAMIC   ((sqlite3_destructor_type)-2)
 
 /*
 ** When SQLITE_OMIT_WSD is defined, it means that the target platform does
