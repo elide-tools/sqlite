@@ -1281,6 +1281,7 @@ int sqlite3VdbeMemSetStr(
   int iLimit;         /* Maximum allowed string or blob size */
   u16 flags;          /* New value for pMem->flags */
 
+  SQLITE_OPAQUE_DESTRUCTOR(xDel);
   assert( pMem!=0 );
   assert( pMem->db==0 || sqlite3_mutex_held(pMem->db->mutex) );
   assert( !sqlite3VdbeMemIsRowSet(pMem) );
@@ -1380,6 +1381,7 @@ int sqlite3VdbeMemSetText(
   i64 nByte = n;      /* New value for pMem->n */
   u16 flags;
 
+  SQLITE_OPAQUE_DESTRUCTOR(xDel);
   assert( pMem!=0 );
   assert( pMem->db!=0 );
   assert( sqlite3_mutex_held(pMem->db->mutex) );

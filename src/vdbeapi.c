@@ -439,6 +439,7 @@ static int invokeValueDestructor(
   void (*xDel)(void*),       /* The destructor */
   sqlite3_context *pCtx      /* Set a SQLITE_TOOBIG error if not NULL */
 ){
+  SQLITE_OPAQUE_DESTRUCTOR(xDel);
   assert( xDel!=SQLITE_DYNAMIC );
   if( xDel==0 ){
     /* noop */
@@ -1783,6 +1784,7 @@ static int bindText(
   Mem *pVar;
   int rc;
 
+  SQLITE_OPAQUE_DESTRUCTOR(xDel);
   rc = vdbeUnbind(p, (u32)(i-1));
   if( rc==SQLITE_OK ){
     assert( p!=0 && p->aVar!=0 && i>0 && i<=p->nVar ); /* tag-20240917-01 */

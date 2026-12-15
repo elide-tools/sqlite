@@ -450,6 +450,8 @@ SQLITE_API int sqlite3_carray_bind_v2(
   carray_bind *pNew = 0;
   int i;
   int rc = SQLITE_OK;
+
+  SQLITE_OPAQUE_DESTRUCTOR(xDestroy);
   
   /* Ensure that the mFlags value is acceptable. */
   assert( CARRAY_INT32==0 && CARRAY_INT64==1 && CARRAY_DOUBLE==2 );

@@ -1315,6 +1315,21 @@ struct BusyHandler {
 #define SQLITE_DYNAMIC   ((sqlite3_destructor_type)-2)
 
 /*
+** Code that compares a destructor X against SQLITE_STATIC,
+** SQLITE_TRANSIENT and SQLITE_DYNAMIC invokes this macro on X first.
+** When X is inlined as the address of a known function, compilers
+** otherwise merge those comparisons into arithmetic on that address,
+** such as a reference to one byte before the function, which post-link
+** optimizers cannot distinguish from code.  The empty asm statement
+** hides the value from the optimizer and emits no instructions.
+*/
+#if defined(__GNUC__) || defined(__clang__)
+# define SQLITE_OPAQUE_DESTRUCTOR(X)  __asm__("" : "+r"(X))
+#else
+# define SQLITE_OPAQUE_DESTRUCTOR(X)
+#endif
+
+/*
 ** When SQLITE_OMIT_WSD is defined, it means that the target platform does
 ** not support Writable Static Data (WSD) such as global and static variables.
 ** All variables must either be on the stack or dynamically allocated from
